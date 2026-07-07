@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicMind AI - Citizen Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-icon">🏛️</div>
+          <span class="brand-name" id="ui-brand">CivicMind AI</span>
+        </div>
+        
+        <nav class="nav-container">
+          <ul class="nav-links">
+            <li class="nav-item active" data-tab="dashboard">
+              <a href="#">
+                <span class="nav-item-icon">📊</span>
+                <span id="ui-nav-dashboard">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item" data-tab="chat">
+              <a href="#">
+                <span class="nav-item-icon">💬</span>
+                <span id="ui-nav-chat">AI Assistant</span>
+              </a>
+            </li>
+            <li class="nav-item" data-tab="schemes">
+              <a href="#">
+                <span class="nav-item-icon">🔍</span>
+                <span id="ui-nav-schemes">Scheme Finder</span>
+              </a>
+            </li>
+            <li class="nav-item" data-tab="reports">
+              <a href="#">
+                <span class="nav-item-icon">📢</span>
+                <span id="ui-nav-reports">Report Issue</span>
+              </a>
+            </li>
+            <li class="nav-item" data-tab="documents">
+              <a href="#">
+                <span class="nav-item-icon">📄</span>
+                <span id="ui-nav-documents">Document Guide</span>
+              </a>
+            </li>
+            <li class="nav-item" data-tab="settings">
+              <a href="#">
+                <span class="nav-item-icon">⚙️</span>
+                <span id="ui-nav-settings">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <!-- Profile Widget -->
+      <div class="sidebar-profile" onclick="window.app.routeToTab('settings')">
+        <div class="profile-avatar" id="ui-profile-avatar">JD</div>
+        <div class="profile-info">
+          <span class="profile-name-text" id="ui-profile-name">John Doe</span>
+          <span class="profile-loc-text" id="ui-profile-loc">Sector 4</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT VIEW -->
+    <main class="main-content">
+
+      <!-- 1. DASHBOARD PANEL -->
+      <section id="panel-dashboard" class="panel active">
+        <div class="panel-header">
+          <h1 class="panel-title" id="ui-dash-title">Citizen Dashboard</h1>
+          <p class="panel-subtitle" id="ui-dash-subtitle">Welcome back to your civic control center.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" onclick="window.app.routeToTab('schemes')">
+            <div class="stat-icon primary">🔍</div>
+            <div class="stat-info">
+              <span class="stat-val" id="ui-stat-schemes">0</span>
+              <span class="stat-label" id="ui-lbl-matched">Eligible Schemes</span>
+            </div>
+          </div>
+          <div class="stat-card" onclick="window.app.routeToTab('reports')">
+            <div class="stat-icon secondary">📢</div>
+            <div class="stat-info">
+              <span class="stat-val" id="ui-stat-reports">2</span>
+              <span class="stat-label" id="ui-lbl-active">Active Issue Reports</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon accent">🔔</div>
+            <div class="stat-info">
+              <span class="stat-val" id="ui-stat-alerts">3</span>
+              <span class="stat-label" id="ui-lbl-alerts">Recent Alerts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-details">
+          <!-- Left: Active Issues Timeline List -->
+          <div class="dashboard-section">
+            <h3 class="section-title"><span class="nav-item-icon">📢</span> <span id="ui-dash-active-reports">Active Issue Reports</span></h3>
+            <div class="reports-dashboard" id="dashboard-reports-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Right: Quick Actions & Alerts -->
+          <div class="dashboard-section">
+            <h3 class="section-title"><span class="nav-item-icon">⚡</span> <span id="ui-dash-quick">Quick Actions</span></h3>
+            <div class="quick-actions-grid">
+              <div class="quick-btn" onclick="window.app.routeToTab('reports')">
+                <span class="quick-btn-icon">💡</span>
+                <span class="quick-btn-title" id="ui-quick-report">Report Issue</span>
+                <span class="quick-btn-desc" id="ui-quick-report-desc">Potholes, lights, water</span>
+              </div>
+              <div class="quick-btn" onclick="window.app.routeToTab('schemes')">
+                <span class="quick-btn-icon">🎓</span>
+                <span class="quick-btn-title" id="ui-quick-schemes">Find Schemes</span>
+                <span class="quick-btn-desc" id="ui-quick-schemes-desc">Scholarships & grants</span>
+              </div>
+              <div class="quick-btn" onclick="window.app.quickAsk('How do I apply for a ration card?')">
+                <span class="quick-btn-icon">🍞</span>
+                <span class="quick-btn-title">Ration Card</span>
+                <span class="quick-btn-desc" id="ui-quick-ration-desc">Apply food security card</span>
+              </div>
+              <div class="quick-btn" onclick="window.app.quickAsk('How do I renew my drivers license?')">
+                <span class="quick-btn-icon">🚗</span>
+                <span class="quick-btn-title">Driver's License</span>
+                <span class="quick-btn-desc" id="ui-quick-dl-desc">Renewal guide & fee</span>
+              </div>
+            </div>
+
+            <h3 class="section-title" style="margin-top: 2rem;"><span class="nav-item-icon">🔔</span> <span id="ui-dash-alerts">Recent Alerts</span></h3>
+            <div class="alerts-list" id="dashboard-alerts-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AI ASSISTANT PANEL -->
+      <section id="panel-chat" class="panel">
+        <div class="panel-header">
+          <h1 class="panel-title" id="ui-chat-title">Civic Assistant</h1>
+          <p class="panel-subtitle" id="ui-chat-subtitle">AI-powered guides, document lists, and issue reporting in plain language.</p>
+        </div>
+
+        <div class="chat-wrapper">
+          <div class="chat-history" id="chat-history-container">
+            <!-- Dynamically populated with chat items -->
+          </div>
+
+          <!-- Suggested Questions -->
+          <div class="chat-suggestions" id="chat-suggestions-container">
+            <!-- Dynamically populated chips -->
+          </div>
+
+          <!-- Input Bar -->
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input-field" class="chat-textbox" placeholder="Ask about ration cards, scholarships, or report an issue...">
+            <button id="chat-send-button" class="chat-send-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SCHEME FINDER PANEL -->
+      <section id="panel-schemes" class="panel">
+        <div class="panel-header">
+          <h1 class="panel-title" id="ui-schemes-title">Government Schemes & Benefits</h1>
+          <p class="panel-subtitle" id="ui-schemes-subtitle">Find eligible scholarships, pensions, and financial aid programmes.</p>
+        </div>
+
+        <!-- Filter Form -->
+        <div class="search-form-row">
+          <div class="form-group">
+            <label for="search-age" id="ui-lbl-age">Age</label>
+            <input type="number" id="search-age" class="glass-input" value="20" min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label for="search-occupation" id="ui-lbl-occupation">Occupation</label>
+            <select id="search-occupation" class="glass-select">
+              <option value="student" id="opt-student">Student</option>
+              <option value="senior" id="opt-senior">Senior Citizen</option>
+              <option value="entrepreneur" id="opt-entrepreneur">Entrepreneur</option>
+              <option value="unemployed" id="opt-unemployed">Unemployed</option>
+              <option value="employed" id="opt-employed">Employed</option>
+              <option value="all" id="opt-all">All / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="search-income" id="ui-lbl-income">Annual Income ($)</label>
+            <input type="number" id="search-income" class="glass-input" value="30000" min="0" step="5000">
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button id="scheme-search-btn" class="glass-btn primary"><span id="ui-btn-search">Search Schemes</span></button>
+          </div>
+        </div>
+
+        <!-- Scheme Results Container -->
+        <div class="scheme-results-container" id="scheme-results-container">
+          <!-- Dynamically populated cards -->
+        </div>
+      </section>
+
+      <!-- 4. REPORT ISSUE PANEL -->
+      <section id="panel-reports" class="panel">
+        <div class="panel-header">
+          <h1 class="panel-title" id="ui-reports-title">Report a Public Issue</h1>
+          <p class="panel-subtitle" id="ui-reports-subtitle">File civic complaints (electricity, potholes, leaks) and track their resolution live.</p>
+        </div>
+
+        <div class="issue-reporter-layout">
+          <!-- Left: Submission Form -->
+          <div class="issue-form-panel">
+            <h3 class="section-title">✍️ <span id="ui-new-report-title">New Issue Report</span></h3>
+            
+            <div class="form-group">
+              <label for="report-title" id="ui-lbl-issue-title">Issue Title</label>
+              <input type="text" id="report-title" class="glass-input" placeholder="e.g., Streetlight out on Broad Road">
+            </div>
+
+            <div class="form-group">
+              <label for="report-category" id="ui-lbl-issue-cat">Category</label>
+              <select id="report-category" class="glass-select">
+                <option value="" disabled selected id="opt-select-cat">Select a Category</option>
+                <option value="electricity" id="opt-cat-elec">Electricity & Streetlights</option>
+                <option value="roads" id="opt-cat-roads">Roads & Potholes</option>
+                <option value="water" id="opt-cat-water">Water Supply & Sewage</option>
+                <option value="sanitation" id="opt-cat-san">Sanitation & Waste</option>
+                <option value="safety" id="opt-cat-safety">Public Safety & Parks</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="report-description" id="ui-lbl-issue-desc">Detailed Description</label>
+              <textarea id="report-description" class="glass-input textarea-input" placeholder="Explain the exact issue and location markers..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label id="ui-lbl-issue-loc">Interactive Location Selector (Click to Pin)</label>
+              <div class="mock-map-container" style="height: 180px;">
+                <div class="mock-map-canvas" id="mock-map-canvas" onclick="window.app.handleMapClick(event)">
+                  <div class="map-crosshair" id="map-pin" style="display:none;"></div>
+                </div>
+                <div class="map-label">
+                  <span id="ui-lbl-pin-coords">Pinned Coordinates:</span>
+                  <span class="map-coords" id="map-coords-val">0.0000° N, 0.0000° W</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="report-location-text" id="ui-lbl-loc-text">Location Reference Address</label>
+              <input type="text" id="report-location-text" class="glass-input" placeholder="e.g., Near Sector 4 park, 5th house">
+            </div>
+
+            <button id="issue-submit-btn" class="glass-btn primary"><span id="ui-btn-submit-report">Submit Report</span></button>
+          </div>
+
+          <!-- Right: List and Timeline Trackers -->
+          <div class="dashboard-section" style="height: 100%;">
+            <h3 class="section-title">🧭 <span id="ui-tracker-title">Live Tracker Dashboard</span></h3>
+            <div class="reports-dashboard" id="reports-tracker-list">
+              <!-- Filled dynamically with reports and complete horizontal timeline steps -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DOCUMENT GUIDE PANEL -->
+      <section id="panel-documents" class="panel">
+        <div class="panel-header">
+          <h1 class="panel-title" id="ui-docs-title">Civic Document Center</h1>
+          <p class="panel-subtitle" id="ui-docs-subtitle">Simple, plain-language documentation checklists and official procedures.</p>
+        </div>
+
+        <div class="doc-guides-grid" id="documents-grid-container">
+          <!-- Dynamically populated document lists -->
+        </div>
+      </section>
+
+      <!-- 6. SETTINGS & PROFILE PANEL -->
+      <section id="panel-settings" class="panel">
+        <div class="panel-header">
+          <h1 class="panel-title" id="ui-settings-title">Profile & Preferences</h1>
+          <p class="panel-subtitle" id="ui-settings-subtitle">Manage your local profile details and change languages.</p>
+        </div>
+
+        <div class="settings-layout">
+          <!-- Left: Profile settings -->
+          <div class="settings-group">
+            <div class="settings-card">
+              <h3 class="section-title">👤 <span id="ui-profile-hdr">Citizen Profile</span></h3>
+              <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label for="profile-name-input" id="ui-lbl-fullname">Full Name</label>
+                <input type="text" id="profile-name-input" class="glass-input" value="John Doe">
+              </div>
+              <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label for="profile-loc-input" id="ui-lbl-region">Location / Region</label>
+                <input type="text" id="profile-loc-input" class="glass-input" value="Sector 4">
+              </div>
+              <button id="save-profile-btn" class="glass-btn primary" style="width: 100%;"><span id="ui-btn-save-prof">Save Profile</span></button>
+            </div>
+          </div>
+
+          <!-- Right: Localizations & Themes -->
+          <div class="settings-group">
+            <div class="settings-card">
+              <h3 class="section-title">🌍 <span id="ui-lang-hdr">Language</span></h3>
+              <p class="chat-card-desc" style="margin-bottom: 1.25rem;" id="ui-lang-desc">Choose your preferred language. All application components and the AI assistant will translate instantly.</p>
+              <div class="lang-selector-grid">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="es">Español</button>
+                <button class="lang-btn" data-lang="hi">हिंदी</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-notification" id="toast-container">
+    <div class="toast-icon">🔔</div>
+    <div class="toast-body">
+      <div class="toast-title" id="toast-title">Notification</div>
+      <div class="toast-desc" id="toast-desc">Details here.</div>
+    </div>
+  </div>
+
+  <!-- SIMULATION APPLICATION MODAL -->
+  <div class="modal-overlay" id="app-modal">
+    <div class="modal-content">
+      <div class="modal-title">📝 <span id="ui-modal-title">Simulate Scheme Application</span></div>
+      <div class="chat-card-desc" id="ui-modal-desc">Fill out this quick form to simulate a digital application submission to the municipal agency.</div>
+      
+      <div class="modal-form">
+        <div class="form-group">
+          <label for="modal-input-name" id="ui-modal-lbl-name">Applicant Name</label>
+          <input type="text" id="modal-input-name" class="glass-input" disabled>
+        </div>
+        <div class="form-group">
+          <label for="modal-input-notes" id="ui-modal-lbl-notes">Additional Notes / Remarks</label>
+          <textarea id="modal-input-notes" class="glass-input textarea-input" style="min-height: 80px;" placeholder="Provide any additional statements for verification..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="glass-btn" onclick="window.app.closeModal()" id="ui-modal-btn-cancel">Cancel</button>
+        <button class="glass-btn primary" onclick="window.app.submitSim()" id="ui-modal-btn-submit">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP ENTRY LOGIC -->
+  <script src="data.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
